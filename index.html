@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Réponses - Les 3 Mots-Clés</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header .module-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .header .subtitle {
+            font-size: 15px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .content { padding: 40px; }
+
+        /* OBJECTIF */
+        .info-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.3);
+        }
+        .info-box h2 {
+            font-size: 17px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-box p { font-size: 14px; line-height: 1.6; opacity: 0.95; }
+
+        /* SECTION */
+        .section { margin-bottom: 35px; }
+        .section-title {
+            color: #667eea;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        /* CONCEPT CARDS */
+        .concept-card {
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .concept-card.c1 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .concept-card.c2 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .concept-card.c3 { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
+
+        .concept-card .c-num {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin-bottom: 6px;
+        }
+        .concept-card .c-kw {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1220;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .concept-card .c-def {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+        .concept-card .c-highlight {
+            background: rgba(255,255,255,0.6);
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+        .concept-card .c-quote {
+            background: rgba(255,255,255,0.55);
+            border-left: 3px solid rgba(0,0,0,0.15);
+            padding: 10px 14px;
+            font-size: 13px;
+            font-style: italic;
+            color: #444;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 12px;
+            line-height: 1.55;
+        }
+        .concept-card .c-pratique {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a5c3a;
+            background: rgba(255,255,255,0.5);
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        .concept-card .c-pratique::before { content: '→ '; }
+
+        /* CASCADE */
+        .chain-box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(142, 197, 252, 0.3);
+        }
+        .chain-box .chain-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #3a3060;
+            margin-bottom: 16px;
+            opacity: 0.75;
+        }
+        .chain-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .chain-step {
+            background: rgba(255,255,255,0.65);
+            border-radius: 10px;
+            padding: 10px 14px;
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+        }
+        .chain-step .step-label {
+            font-weight: 700;
+            font-size: 13px;
+            color: #3a3060;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .chain-step .step-desc { font-size: 10px; color: #555; line-height: 1.4; }
+        .chain-arrow {
+            font-size: 18px;
+            color: #3a3060;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .chain-note {
+            font-size: 12px;
+            font-style: italic;
+            color: #3a3060;
+            opacity: 0.75;
+            background: rgba(255,255,255,0.4);
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        /* MYTH GRID */
+        .myth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .myth-item {
+            padding: 14px 16px;
+            border-radius: 12px;
+        }
+        .myth-item.wrong {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+        .myth-item.right {
+            background: linear-gradient(135deg, #96fbc4 0%, #f9f586 100%);
+        }
+        .myth-badge {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+            display: block;
+        }
+        .myth-item.wrong .myth-badge { color: #c0392b; }
+        .myth-item.right .myth-badge { color: #1a7a6e; }
+        .myth-text { font-size: 13px; line-height: 1.5; color: #333; }
+
+        /* REFLECTION */
+        .reflection-area {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 26px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .reflection-area h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+        .reflection-area .r-question {
+            font-size: 13px;
+            opacity: 0.8;
+            font-style: italic;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .reflection-area ul {
+            list-style: none;
+            padding: 0;
+        }
+        .reflection-area ul li {
+            font-size: 13px;
+            padding: 8px 12px 8px 22px;
+            position: relative;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .reflection-area ul li::before {
+            content: '—';
+            position: absolute;
+            left: 8px;
+            color: #fda085;
+            font-weight: 700;
+        }
+
+        /* DOWNLOAD */
+        .download-section {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 2px dashed #e0e0e0;
+            margin-top: 40px;
+        }
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .download-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(102,126,234,0.6); }
+        .download-btn:active { transform: translateY(0); }
+
+        .footer {
+            background: #f8f9ff;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .download-section { display: none; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="module-badge">Module 4 · Fiche Réponses</div>
+        <h1>🔑 Les 3 Mots-Clés</h1>
+        <p class="subtitle">Mécanismes psychotraumatiques chez les victimes de VSS — D<sup>re</sup> Muriel Salmona</p>
+    </div>
+
+    <div class="content">
+
+        <div class="info-box">
+            <h2><span>🎯</span> Objectif</h2>
+            <p>Comprendre les 3 mécanismes psychotraumatiques essentiels — sidération, dissociation traumatique, mémoire traumatique — pour mieux lire les comportements des victimes et adapter sa posture d'accompagnement.</p>
+        </div>
+
+        <!-- SECTION 1 -->
+        <div class="section">
+            <h2 class="section-title">⭐ Les 3 concepts essentiels</h2>
+
+            <div class="concept-card c1">
+                <div class="c-num">Concept n°1</div>
+                <div class="c-kw">🔴 La Sidération</div>
+                <div class="c-def">Face à des violences terrorisantes et incompréhensibles, le cerveau déclenche une <span class="c-highlight">paralysie des fonctions supérieures</span>. La victime se retrouve dans l'incapacité totale de parler, crier ou se défendre — psychiquement et physiquement.</div>
+                <div class="c-quote">« Plus de 70% des personnes qui subissent des violences sexuelles vont avoir cette sidération. »</div>
+                <div class="c-pratique">Cela explique pourquoi une victime n'a pas crié ou ne s'est pas défendue : c'est un mécanisme neurologique involontaire, pas un choix.</div>
+            </div>
+
+            <div class="concept-card c2">
+                <div class="c-num">Concept n°2</div>
+                <div class="c-kw">🟠 La Dissociation Traumatique</div>
+                <div class="c-def">Quand le stress devient mortel pour l'organisme (excès d'adrénaline et de cortisol), le cerveau <span class="c-highlight">disjoncte</span> en sécrétant des substances semblables à la morphine et à la kétamine, deux molécules aux propriétés analgésiques et dissociatives. La personne est anesthésiée physiquement et émotionnellement, comme spectatrice de l'événement.</div>
+                <div class="c-quote">« La personne d'un seul coup ne ressent plus d'alarme, plus de stress, plus de douleur — comme si elle était spectatrice de l'événement, comme si elle se regardait. »</div>
+                <div class="c-pratique">Une victime dissociée peut tolérer des situations intolérables pendant des années — elle n'est pas consentante, elle est anesthésiée.</div>
+            </div>
+
+            <div class="concept-card c3">
+                <div class="c-num">Concept n°3</div>
+                <div class="c-kw">🟢 La Mémoire Traumatique</div>
+                <div class="c-def">Les violences ne sont pas intégrées en mémoire autobiographique. Elles restent <span class="c-highlight">hors du temps</span> : le moindre déclencheur (odeur, son, lieu) fait revivre les événements à l'identique, avec la même intensité physique et émotionnelle.</div>
+                <div class="c-quote">« C'est une mémoire qui n'a pas été intégrée, qui reste bloquée hors du temps — comme une machine à remonter le temps qui fait revivre à l'identique les moments les plus atroces. »</div>
+                <div class="c-pratique">Cette mémoire se traite : elle peut être transformée en mémoire autobiographique. Le tissu neurologique se répare.</div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section">
+            <h2 class="section-title">🔗 La cascade de mécanismes</h2>
+            <div class="chain-box">
+                <div class="chain-title">Enchaînement des réactions psychotraumatiques</div>
+                <div class="chain-steps">
+                    <div class="chain-step"><span class="step-label">Violences</span><span class="step-desc">Terrorisantes, incompréhensibles</span></div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step"><span class="step-label">Sidération</span><span class="step-desc">Paralysie des fonctions supérieures</span></div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step"><span class="step-label">Amygdale</span><span class="step-desc">Alarme → excès cortisol / adrénaline</span></div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step"><span class="step-label">Dissociation</span><span class="step-desc">Disjonction cérébrale — anesthésie totale</span></div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step"><span class="step-label">Mémoire traumatique</span><span class="step-desc">Non intégrée, reviviscences</span></div>
+                </div>
+                <div class="chain-note">Ces mécanismes sont universels, incontrôlables, et liés à la neurologie — pas à la personnalité de la victime.</div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section">
+            <h2 class="section-title">💡 Idées reçues vs réalité</h2>
+            <div class="myth-grid">
+                <div class="myth-item wrong"><span class="myth-badge">✗ Idée reçue</span><div class="myth-text">« Elle n'a pas crié, donc c'était consentant. »</div></div>
+                <div class="myth-item right"><span class="myth-badge">✓ Réalité</span><div class="myth-text">La sidération paralyse toute réaction. 70% des victimes sont pétrifiées.</div></div>
+                <div class="myth-item wrong"><span class="myth-badge">✗ Idée reçue</span><div class="myth-text">« Elle semble indifférente, ça ne peut pas être si grave. »</div></div>
+                <div class="myth-item right"><span class="myth-badge">✓ Réalité</span><div class="myth-text">L'absence d'émotion est un signe de dissociation. Les dégâts sont réels, invisibles.</div></div>
+                <div class="myth-item wrong"><span class="myth-badge">✗ Idée reçue</span><div class="myth-text">« Elle est retournée avec lui, c'est qu'elle voulait. »</div></div>
+                <div class="myth-item right"><span class="myth-badge">✓ Réalité</span><div class="myth-text">Sortir de la dissociation crée un état de crise que l'agresseur exploite pour faire revenir la victime.</div></div>
+                <div class="myth-item wrong"><span class="myth-badge">✗ Idée reçue</span><div class="myth-text">« Elle se scarifie / consomme de l'alcool par faiblesse. »</div></div>
+                <div class="myth-item right"><span class="myth-badge">✓ Réalité</span><div class="myth-text">Ce sont des conduites dissociantes — des stratégies de survie face à la mémoire traumatique.</div></div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section">
+            <h2 class="section-title">💭 Réflexion pour la pratique</h2>
+            <div class="reflection-area">
+                <h3>Comment ces mécanismes changent-ils le regard sur les victimes de VSS et leurs réactions ?</h3>
+                <p class="r-question">Éléments de réponse à partir de la vidéo</p>
+                <ul>
+                    <li>Ne jamais interpréter l'absence de réaction comme un signe de consentement ou de minimisation.</li>
+                    <li>Comprendre que la victime dissociée ne peut pas évaluer elle-même la gravité de ce qu'elle vit : c'est le rôle des professionnels.</li>
+                    <li>Prendre au sérieux les comportements à risque (alcool, scarifications, retour chez l'agresseur) comme des symptômes du trauma, non comme des choix.</li>
+                    <li>Rappeler à la victime que la mémoire traumatique se traite — le cerveau peut se réparer.</li>
+                    <li>83% des victimes de violences sexuelles se disent ni reconnues ni protégées : une posture d'écoute sans jugement est essentielle.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="download-section">
+            <p style="color: #666; margin-bottom: 15px; font-size: 14px;">💾 Conservez cette fiche de référence</p>
+            <button class="download-btn" onclick="downloadPDF()">📥 Télécharger en PDF</button>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Formation VSS · Module 4 · Éléments psycho-sociologiques des VSS et leurs conséquences
+    </div>
+</div>
+
+<script>
+    function downloadPDF() {
+        const btn = document.querySelector('.download-btn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Génération en cours...';
+        const opt = {
+            margin: 10,
+            filename: 'Fiche_reponses_3_mots_cles_VSS.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(document.querySelector('.container')).save().then(() => {
+            btn.disabled = false;
+            btn.textContent = '✅ PDF téléchargé !';
+            setTimeout(() => { btn.textContent = '📥 Télécharger en PDF'; }, 3000);
+        });
+    }
+</script>
+</body>
+</html>
